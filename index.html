@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ハンドメイド作家のためのAI活用術 | 受講生専用アプリ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1419;
+    --bg-soft:#161c24;
+    --bg-card:#1c232d;
+    --bg-card-hover:#222a36;
+    --border:#2a3340;
+    --border-soft:#1f2630;
+    --text:#e8e4dc;
+    --text-dim:#a8a59e;
+    --text-mute:#6d6a63;
+    --gold:#c9a96a;
+    --gold-soft:#d9bf8c;
+    --gold-deep:#a48749;
+    --accent:#e8e4dc;
+    --danger:#d97757;
+    --success:#8fb88f;
+    --shadow:0 8px 32px rgba(0,0,0,0.25);
+    --shadow-lg:0 16px 48px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--bg);}
+
+  /* Layout */
+  .app{display:flex;min-height:100vh;}
+  aside{
+    width:280px;
+    background:var(--bg-soft);
+    border-right:1px solid var(--border-soft);
+    padding:32px 0;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    flex-shrink:0;
+  }
+  aside::-webkit-scrollbar{width:4px;}
+  aside::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+  .brand{padding:0 28px 28px;border-bottom:1px solid var(--border-soft);margin-bottom:20px;}
+  .brand-mark{
+    font-family:'Cormorant Garamond', serif;
+    font-size:14px;
+    letter-spacing:4px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .brand-title{
+    font-family:'Noto Serif JP', serif;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.4;
+    color:var(--text);
+  }
+  .brand-sub{font-size:12px;color:var(--text-mute);margin-top:8px;letter-spacing:1px;}
+
+  nav ul{list-style:none;padding:0 16px;}
+  nav li{margin:2px 0;}
+  nav a{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 14px;
+    color:var(--text-dim);
+    text-decoration:none;
+    border-radius:6px;
+    font-size:13.5px;
+    transition:all .2s ease;
+    border-left:2px solid transparent;
+  }
+  nav a:hover{color:var(--text);background:var(--bg-card);}
+  nav a.active{color:var(--gold);background:var(--bg-card);border-left-color:var(--gold);}
+  nav a .num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:14px;
+    color:var(--text-mute);
+    min-width:24px;
+    font-variant-numeric:tabular-nums;
+  }
+  nav a.active .num{color:var(--gold);}
+  .nav-section{
+    font-size:10px;letter-spacing:3px;
+    color:var(--text-mute);text-transform:uppercase;
+    padding:20px 30px 8px;
+  }
+
+  main{flex:1;min-width:0;}
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:80px 80px;
+    background:linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    border-bottom:1px solid var(--border-soft);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;top:-200px;right:-200px;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,169,106,0.08) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-size:14px;letter-spacing:6px;
+    color:var(--gold);text-transform:uppercase;
+    margin-bottom:24px;
+  }
+  .hero h1{
+    font-family:'Noto Serif JP', serif;
+    font-size:clamp(32px, 5vw, 56px);
+    font-weight:600;
+    line-height:1.3;
+    margin-bottom:28px;
+    color:var(--text);
+    letter-spacing:0.02em;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero-sub{
+    font-size:18px;color:var(--text-dim);
+    line-height:1.9;margin-bottom:48px;
+    max-width:600px;font-weight:300;
+  }
+  .hero-meta{
+    display:flex;gap:48px;padding-top:32px;
+    border-top:1px solid var(--border-soft);max-width:600px;
+  }
+  .meta-item .label{font-size:11px;letter-spacing:2px;color:var(--text-mute);text-transform:uppercase;margin-bottom:6px;}
+  .meta-item .val{font-family:'Cormorant Garamond', serif;font-size:22px;color:var(--gold);}
+
+  section{
+    padding:80px 80px;
+    border-bottom:1px solid var(--border-soft);
+    scroll-margin-top:0;
+  }
+  section:last-child{border-bottom:none;}
+
+  .section-head{margin-bottom:48px;display:flex;align-items:baseline;gap:24px;}
+  .section-num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:48px;color:var(--gold);
+    font-weight:500;font-style:italic;
+    line-height:1;flex-shrink:0;
+  }
+  .section-title{
+    font-family:'Noto Serif JP', serif;
+    font-size:32px;font-weight:600;
+    line-height:1.4;color:var(--text);
+  }
+  .section-kicker{
+    font-size:11px;letter-spacing:4px;
+    color:var(--gold);text-transform:uppercase;
+    margin-bottom:8px;
+  }
+
+  /* Cards */
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    padding:32px;
+    transition:all .3s ease;
+  }
+  .card:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--shadow);}
+  .card-title{
+    font-family:'Noto Serif JP', serif;
+    font-size:20px;font-weight:600;
+    margin-bottom:16px;color:var(--text);
+  }
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+
+  /* Tool cards */
+  .tool-card{
+    background:var(--bg-card);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    padding:36px;
+    position:relative;
+    overflow:hidden;
+    transition:all .3s ease;
+  }
+  .tool-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    opacity:0.6;
+  }
+  .tool-card:hover{border-color:var(--gold-deep);}
+  .tool-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:16px;}
+  .tool-name{
+    font-family:'Noto Serif JP', serif;
+    font-size:24px;font-weight:600;color:var(--text);
+  }
+  .tool-tag{
+    font-size:10px;letter-spacing:2px;
+    color:var(--gold);text-transform:uppercase;
+    border:1px solid var(--gold-deep);
+    padding:4px 10px;border-radius:2px;
+    white-space:nowrap;font-weight:500;
+  }
+  .tool-tagline{
+    color:var(--text-dim);
+    font-style:italic;font-family:'Cormorant Garamond', serif;
+    font-size:18px;margin-bottom:24px;
+    padding-bottom:24px;border-bottom:1px solid var(--border-soft);
+  }
+  .tool-list{list-style:none;}
+  .tool-list li{
+    padding:8px 0 8px 24px;
+    position:relative;
+    color:var(--text-dim);
+    font-size:14px;
+    line-height:1.7;
+  }
+  .tool-list li::before{
+    content:'';position:absolute;left:0;top:18px;
+    width:12px;height:1px;background:var(--gold);
+  }
+  .tool-fit{
+    margin-top:24px;padding-top:20px;
+    border-top:1px solid var(--border-soft);
+    font-size:13px;color:var(--text-mute);
+  }
+  .tool-fit strong{color:var(--gold-soft);font-weight:500;}
+
+  /* Reason cards */
+  .reason{
+    background:var(--bg-card);
+    border-left:3px solid var(--gold);
+    padding:28px 32px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:16px;
+  }
+  .reason-num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:14px;letter-spacing:3px;
+    color:var(--gold);margin-bottom:8px;
+  }
+  .reason-text{font-size:16px;line-height:1.8;color:var(--text);}
+
+  /* Comparison table */
+  .table-wrap{
+    background:var(--bg-card);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  table{width:100%;border-collapse:collapse;}
+  th,td{padding:18px 24px;text-align:left;border-bottom:1px solid var(--border-soft);font-size:14px;}
+  th{
+    background:var(--bg-soft);
+    color:var(--gold);
+    font-weight:500;
+    letter-spacing:2px;font-size:11px;
+    text-transform:uppercase;
+  }
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:var(--bg-card-hover);}
+  td.tool-cell{color:var(--gold-soft);font-weight:500;}
+
+  /* Filter */
+  .filter-bar{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .filter-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:8px 16px;
+    border-radius:4px;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+    letter-spacing:1px;
+    transition:all .2s;
+  }
+  .filter-btn:hover{border-color:var(--gold-deep);color:var(--text);}
+  .filter-btn.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--bg);
+  }
+
+  /* Rules */
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .rule{
+    background:var(--bg-card);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    padding:32px;
+    display:flex;gap:24px;
+    align-items:flex-start;
+  }
+  .rule-num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:48px;color:var(--gold);
+    line-height:1;flex-shrink:0;font-weight:500;
+  }
+  .rule-body{flex:1;}
+  .rule-title{
+    font-family:'Noto Serif JP', serif;
+    font-size:17px;font-weight:600;
+    margin-bottom:10px;color:var(--text);
+    line-height:1.5;
+  }
+  .rule-desc{font-size:13.5px;color:var(--text-dim);line-height:1.8;}
+
+  /* Prompt */
+  .prompt-box{
+    background:#0a0e12;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:0;overflow:hidden;
+  }
+  .prompt-head{
+    background:var(--bg-soft);
+    padding:14px 24px;
+    border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .prompt-label{
+    font-size:11px;letter-spacing:3px;color:var(--gold);
+    text-transform:uppercase;font-weight:500;
+  }
+  .copy-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:6px 14px;
+    border-radius:4px;
+    font-size:11px;
+    cursor:pointer;
+    font-family:inherit;
+    letter-spacing:1px;
+    transition:all .2s;
+  }
+  .copy-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .copy-btn.copied{background:var(--success);border-color:var(--success);color:var(--bg);}
+  .prompt-body{
+    padding:24px 28px;
+    font-family:'SF Mono', Menlo, Monaco, monospace;
+    font-size:13px;
+    line-height:1.8;
+    color:var(--text);
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+
+  /* Failure table */
+  .fail-row{
+    display:grid;grid-template-columns:1fr 1fr 1.2fr;
+    gap:24px;padding:24px 0;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .fail-row:last-child{border-bottom:none;}
+  .fail-head{
+    display:grid;grid-template-columns:1fr 1fr 1.2fr;
+    gap:24px;padding-bottom:16px;
+    border-bottom:2px solid var(--gold);margin-bottom:0;
+  }
+  .fail-head div{
+    font-size:11px;letter-spacing:3px;color:var(--gold);
+    text-transform:uppercase;font-weight:500;
+  }
+  .fail-prob{color:var(--text);font-weight:500;}
+  .fail-cause{color:var(--text-dim);font-size:14px;}
+  .fail-sol{color:var(--gold-soft);font-size:14px;}
+
+  /* Footer/Final */
+  .final{
+    padding:120px 80px;
+    text-align:center;
+    background:linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    border-bottom:none;
+  }
+  .final-quote{
+    font-family:'Noto Serif JP', serif;
+    font-size:32px;font-weight:500;
+    line-height:1.6;color:var(--text);
+    max-width:800px;margin:0 auto 32px;
+  }
+  .final-quote .gold{color:var(--gold);}
+  .final-sub{color:var(--text-dim);font-size:15px;letter-spacing:2px;}
+  .ornament{
+    display:flex;align-items:center;justify-content:center;
+    gap:16px;margin:40px 0;color:var(--gold);
+  }
+  .ornament::before, .ornament::after{
+    content:'';flex:0 0 80px;height:1px;background:var(--gold-deep);
+  }
+  .ornament span{font-family:'Cormorant Garamond', serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;}
+
+  /* Summary list */
+  .summary-list{list-style:none;max-width:700px;margin:0 auto;text-align:left;}
+  .summary-list li{
+    padding:20px 0 20px 48px;
+    position:relative;
+    border-bottom:1px solid var(--border-soft);
+    font-size:16px;
+    color:var(--text-dim);
+    line-height:1.8;
+  }
+  .summary-list li::before{
+    content:counter(s);
+    counter-increment:s;
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;color:var(--gold);
+    position:absolute;left:0;top:18px;
+    font-style:italic;
+  }
+  .summary-list{counter-reset:s;}
+  .summary-list li strong{color:var(--text);font-weight:500;}
+
+  /* Map (slide 3) */
+  .map-cat{
+    display:grid;grid-template-columns:200px 1fr;
+    gap:32px;align-items:center;
+    padding:24px 0;border-bottom:1px solid var(--border-soft);
+  }
+  .map-cat:last-child{border-bottom:none;}
+  .map-label{
+    font-family:'Noto Serif JP', serif;
+    font-size:16px;font-weight:600;color:var(--gold);
+  }
+  .map-label .en{
+    display:block;font-family:'Cormorant Garamond', serif;
+    font-size:11px;letter-spacing:3px;color:var(--text-mute);
+    text-transform:uppercase;margin-top:4px;font-style:italic;
+  }
+  .map-tools{display:flex;gap:12px;flex-wrap:wrap;}
+  .map-tool{
+    padding:8px 18px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    font-size:13px;
+    color:var(--text);
+    background:var(--bg-card);
+  }
+
+  /* Search */
+  .search-box{
+    padding:0 16px 16px;
+    margin-bottom:8px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .search-input-wrap{
+    position:relative;
+  }
+  .search-input{
+    width:100%;
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-family:inherit;
+    font-size:13px;
+    padding:10px 36px 10px 36px;
+    border-radius:6px;
+    outline:none;
+    transition:all .2s;
+  }
+  .search-input::placeholder{color:var(--text-mute);}
+  .search-input:focus{
+    border-color:var(--gold);
+    background:var(--bg);
+    box-shadow:0 0 0 3px rgba(201,169,106,0.12);
+  }
+  .search-icon{
+    position:absolute;
+    left:12px;top:50%;transform:translateY(-50%);
+    color:var(--text-mute);
+    pointer-events:none;
+    font-size:14px;
+  }
+  .search-clear{
+    position:absolute;
+    right:8px;top:50%;transform:translateY(-50%);
+    background:transparent;border:none;
+    color:var(--text-mute);
+    width:22px;height:22px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:14px;
+    display:none;
+    align-items:center;justify-content:center;
+    transition:all .15s;
+  }
+  .search-clear:hover{background:var(--border);color:var(--text);}
+  .search-clear.visible{display:flex;}
+  .search-meta{
+    margin-top:8px;
+    font-size:11px;
+    color:var(--text-mute);
+    letter-spacing:1px;
+    min-height:14px;
+  }
+  .search-meta .count{color:var(--gold);}
+
+  mark.hl{
+    background:var(--gold);
+    color:var(--bg);
+    padding:1px 3px;
+    border-radius:2px;
+    font-weight:500;
+    box-shadow:0 0 0 1px var(--gold);
+  }
+  section.no-match{display:none;}
+  nav a.no-match{display:none;}
+
+  /* Update cards */
+  .update-card{
+    background:var(--bg-card);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    padding:32px;
+    margin-bottom:20px;
+    position:relative;
+    transition:all .3s ease;
+  }
+  .update-card:hover{border-color:var(--gold-deep);transform:translateY(-2px);}
+  .update-head{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;
+    padding-bottom:16px;margin-bottom:18px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .update-name{
+    font-family:'Noto Serif JP', serif;
+    font-size:20px;font-weight:600;color:var(--text);
+  }
+  .update-date{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;font-size:15px;
+    color:var(--gold);letter-spacing:1px;
+  }
+  .update-badge{
+    display:inline-block;
+    background:var(--gold);color:var(--bg);
+    padding:3px 10px;border-radius:3px;
+    font-size:10px;font-weight:600;
+    letter-spacing:2px;text-transform:uppercase;
+    margin-right:10px;vertical-align:2px;
+  }
+  .update-badge.new{background:var(--danger);color:#fff;}
+  .update-list{list-style:none;}
+  .update-list li{
+    padding:10px 0 10px 24px;
+    position:relative;
+    color:var(--text-dim);
+    font-size:14px;line-height:1.7;
+  }
+  .update-list li::before{
+    content:'→';
+    position:absolute;left:0;top:10px;
+    color:var(--gold);font-weight:600;
+  }
+  .update-list li strong{color:var(--text);font-weight:500;}
+  .update-tip{
+    margin-top:20px;padding:14px 18px;
+    background:rgba(201,169,106,0.08);
+    border-left:2px solid var(--gold);
+    border-radius:0 4px 4px 0;
+    font-size:13px;color:var(--text-dim);
+    line-height:1.7;
+  }
+  .update-tip strong{color:var(--gold-soft);}
+  .update-intro{
+    background:var(--bg-card);
+    border:1px solid var(--border-soft);
+    border-left:3px solid var(--gold);
+    padding:24px 28px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:32px;
+    font-size:15px;color:var(--text-dim);
+    line-height:1.9;
+  }
+  .update-intro strong{color:var(--text);}
+
+  /* Accordion */
+  .section-head{
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+    padding-right:64px;
+    transition:opacity .2s ease;
+    border-radius:4px;
+  }
+  .section-head:hover{opacity:0.82;}
+  .section-head::after{
+    content:'';
+    position:absolute;
+    right:16px;
+    top:24px;
+    width:12px;height:12px;
+    border-right:2px solid var(--gold);
+    border-bottom:2px solid var(--gold);
+    transform:rotate(45deg);
+    transition:transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  section.collapsed .section-head::after{
+    transform:rotate(-135deg);
+  }
+  .section-body{
+    display:grid;
+    grid-template-rows:1fr;
+    transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1), opacity .3s ease, margin-top .3s ease;
+    opacity:1;
+    margin-top:0;
+  }
+  .section-body > .body-inner{
+    overflow:hidden;
+    min-height:0;
+  }
+  section.collapsed{padding-top:32px;padding-bottom:32px;}
+  section.collapsed .section-head{margin-bottom:0;}
+  section.collapsed .section-body{
+    grid-template-rows:0fr;
+    opacity:0;
+  }
+  section.collapsed:hover .section-num{color:var(--gold-soft);}
+  section.collapsed .section-head{
+    padding:8px 64px 8px 12px;
+    margin-left:-12px;
+    border-radius:6px;
+  }
+  section.collapsed .section-head:hover{
+    background:var(--bg-card);
+    opacity:1;
+  }
+
+  .toggle-all{
+    display:flex;gap:6px;padding:0 16px 12px;
+    margin-bottom:8px;
+    border-bottom:1px solid var(--border-soft);
+    padding-bottom:16px;
+  }
+  .toggle-all button{
+    flex:1;
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:8px 10px;
+    border-radius:4px;
+    font-size:11px;
+    font-family:inherit;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .toggle-all button:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+    background:var(--bg-card);
+  }
+
+  /* Mobile */
+  .menu-btn{display:none;}
+  @media (max-width: 1024px){
+    .grid-2, .grid-3, .rules{grid-template-columns:1fr;}
+    section, .hero, .final{padding:60px 40px;}
+  }
+  @media (max-width: 768px){
+    aside{
+      position:fixed;left:-280px;top:0;z-index:100;
+      transition:left .3s ease;box-shadow:var(--shadow-lg);
+    }
+    aside.open{left:0;}
+    .menu-btn{
+      display:flex;align-items:center;justify-content:center;
+      position:fixed;top:16px;right:16px;z-index:101;
+      width:44px;height:44px;border-radius:50%;
+      background:var(--gold);color:var(--bg);
+      border:none;cursor:pointer;font-size:20px;
+      box-shadow:var(--shadow);
+    }
+    section, .hero, .final{padding:48px 24px;}
+    .hero-meta{flex-direction:column;gap:20px;}
+    .section-head{flex-direction:column;gap:8px;align-items:flex-start;}
+    .section-title{font-size:24px;}
+    .section-num{font-size:36px;}
+    .hero h1{font-size:32px;}
+    .hero-sub{font-size:15px;}
+    .final-quote{font-size:22px;}
+    .map-cat{grid-template-columns:1fr;gap:12px;}
+    .fail-row, .fail-head{grid-template-columns:1fr;gap:8px;}
+    .fail-head div:not(:first-child){display:none;}
+    .rule{padding:24px;}
+    .rule-num{font-size:36px;}
+    th, td{padding:12px;font-size:13px;}
+    .tool-card{padding:24px;}
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+<div class="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">AI × Handmade</div>
+      <div class="brand-title">ハンドメイド作家のための<br>AI活用術</div>
+      <div class="brand-sub">受講生専用ブック</div>
+    </div>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="章・本文を検索…" autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="クリア">×</button>
+      </div>
+      <div class="search-meta" id="searchMeta"></div>
+    </div>
+    <div class="toggle-all">
+      <button id="expandAllBtn">＋ 全部開く</button>
+      <button id="collapseAllBtn">− 全部閉じる</button>
+    </div>
+    <nav>
+      <div class="nav-section">Chapter</div>
+      <ul>
+        <li><a href="#cover" class="active"><span class="num">00</span>表紙</a></li>
+        <li><a href="#why"><span class="num">01</span>なぜAIを使うべきか</a></li>
+        <li><a href="#map"><span class="num">02</span>ツール全体マップ</a></li>
+        <li><a href="#chatgpt"><span class="num">03</span>ChatGPT</a></li>
+        <li><a href="#claude"><span class="num">04</span>Claude</a></li>
+        <li><a href="#canva"><span class="num">05</span>Canva AI</a></li>
+        <li><a href="#image"><span class="num">06</span>Midjourney / Firefly</a></li>
+        <li><a href="#perplexity"><span class="num">07</span>Perplexity</a></li>
+        <li><a href="#video"><span class="num">08</span>Vrew / CapCut</a></li>
+        <li><a href="#notion"><span class="num">09</span>Notion AI</a></li>
+        <li><a href="#cheatsheet"><span class="num">10</span>用途別早見表</a></li>
+        <li><a href="#rules"><span class="num">11</span>黄金ルール</a></li>
+        <li><a href="#prompt"><span class="num">12</span>プロンプト実践</a></li>
+        <li><a href="#fails"><span class="num">13</span>失敗と対処法</a></li>
+        <li><a href="#updates"><span class="num">14</span>最新アップデート 2026</a></li>
+        <li><a href="#summary"><span class="num">15</span>まとめ</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- COVER -->
+    <section id="cover" class="hero">
+      <div class="hero-eyebrow">A Handbook for Creators</div>
+      <h1>ハンドメイド作家のための<br><span class="accent">AI活用術</span></h1>
+      <p class="hero-sub">時間を買って、創作に集中する。<br>あなたの工房に、24時間働く「優秀なアシスタント」を迎え入れるための実践ガイド。</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="label">Chapters</div>
+          <div class="val">15</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">AI Tools</div>
+          <div class="val">9</div>
+        </div>
+        <div class="meta-item">
+          <div class="label">For</div>
+          <div class="val">Makers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="section-head">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-kicker">Why Now</div>
+          <h2 class="section-title">なぜ今、AIを使うべきか？</h2>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">REASON 01</div>
+        <div class="reason-text">競合はすでに使っている。気づかぬうちに、差は静かに開いていく。</div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">REASON 02</div>
+        <div class="reason-text">AIは「楽をするツール」ではなく、<strong style="color:var(--gold);">「時間を生むツール」</strong>。生まれた時間を、創作と戦略に注ぐ。</div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">REASON 03</div>
+        <div class="reason-text">使える人と、使えない人。これからの作家活動は、この差がそのまま売上の差になる。</div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map">
+      <div class="section-head">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-kicker">Overview</div>
+          <h2 class="section-title">今日学ぶAIツール 全体マップ</h2>
+        </div>
+      </div>
+      <div class="card" style="padding:8px 32px;">
+        <div class="map-cat">
+          <div class="map-label">文章・コピー<span class="en">Writing</span></div>
+          <div class="map-tools">
+            <span class="map-tool">ChatGPT</span>
+            <span class="map-tool">Claude</span>
+          </div>
+        </div>
+        <div class="map-cat">
+          <div class="map-label">画像生成<span class="en">Image</span></div>
+          <div class="map-tools">
+            <span class="map-tool">Midjourney</span>
+            <span class="map-tool">Canva AI</span>
+            <span class="map-tool">Adobe Firefly</span>
+          </div>
+        </div>
+        <div class="map-cat">
+          <div class="map-label">デザイン<span class="en">Design</span></div>
+          <div class="map-tools">
+            <span class="map-tool">Canva AI</span>
+          </div>
+        </div>
+        <div class="map-cat">
+          <div class="map-label">動画・音声<span class="en">Video & Audio</span></div>
+          <div class="map-tools">
+            <span class="map-tool">CapCut AI</span>
+            <span class="map-tool">Vrew</span>
+          </div>
+        </div>
+        <div class="map-cat">
+          <div class="map-label">調査・分析<span class="en">Research</span></div>
+          <div class="map-tools">
+            <span class="map-tool">Perplexity</span>
+            <span class="map-tool">Gemini</span>
+          </div>
+        </div>
+        <div class="map-cat">
+          <div class="map-label">業務効率化<span class="en">Workflow</span></div>
+          <div class="map-tools">
+            <span class="map-tool">Notion AI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATGPT -->
+    <section id="chatgpt">
+      <div class="section-head">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-kicker">Tool 01 — Writing &amp; Images</div>
+          <h2 class="section-title">ChatGPT — 文章も画像も、ひとつの場所で</h2>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">ChatGPT</div>
+            <div class="tool-tagline">あなたの言葉も、ビジュアルも</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tool-tag">Writing</span>
+            <span class="tool-tag">Image</span>
+          </div>
+        </div>
+        <ul class="tool-list">
+          <li>商品説明文・キャプションを秒速で作成</li>
+          <li>ハッシュタグ案を大量生成</li>
+          <li>お客様へのお礼メッセージ・DM返信文</li>
+          <li>講座テキスト・ブログ原稿の下書き</li>
+          <li>「どう答えたらいい？」相談ごと全般</li>
+          <li><strong style="color:var(--gold-soft);">SNSバナー・告知画像・イメージ素材を生成</strong>（Images 2.0 / 日本語の文字入れOK）</li>
+          <li><strong style="color:var(--gold-soft);">商品の使用シーンを描いた "暮らしの一コマ" 画像</strong>（リール表紙・ストーリーに）</li>
+        </ul>
+        <div class="tool-fit"><strong>向いている人：</strong>文章を書くのが苦手 / 時間がない人 / <strong style="color:var(--gold-soft);">文章とビジュアルを1ヶ所でまとめて作りたい人</strong></div>
+      </div>
+
+      <div class="tool-card" style="margin-top:24px;">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">ChatGPT Images 2.0 <span class="update-badge new" style="vertical-align:6px;margin-left:8px;">2026.04 NEW</span></div>
+            <div class="tool-tagline">文字も世界観も、会話のままで生まれる</div>
+          </div>
+          <span class="tool-tag">Image</span>
+        </div>
+        <p style="color:var(--text-dim);font-size:14.5px;line-height:1.85;margin-bottom:24px;">2026年4月、OpenAIが新画像生成モデル <strong style="color:var(--text);">Images 2.0</strong>（gpt-image-2）をリリース。ChatGPTの中でそのまま、会話しながら高品質な画像が作れるようになりました。Midjourneyや Canva に切り替える必要なく、<strong style="color:var(--gold-soft);">「説明文を書いた流れで、そのままバナーまで作れる」</strong>のが最大の強みです。</p>
+
+        <div style="font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">— 得意なこと</div>
+        <ul class="tool-list" style="margin-bottom:24px;">
+          <li><strong>日本語の文字入れが正確</strong>（タイトル文字入りバナー、告知カードがそのまま使える品質）</li>
+          <li>最大 <strong>2K解像度</strong>、1プロンプトで <strong>最大8枚</strong>の一括生成</li>
+          <li><strong>Thinking Mode</strong>：Web検索で参考を集めてから生成 → 仕上がりが安定</li>
+          <li>多言語対応（日本語・中国語など非ラテン文字も自然にレイアウト）</li>
+          <li><strong>商用利用OK</strong>（生成画像の権利は利用者に帰属）</li>
+        </ul>
+
+        <div style="font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">— ハンドメイド作家での活用例</div>
+        <ul class="tool-list" style="margin-bottom:24px;">
+          <li>新作告知の <strong>Instagramフィードバナー</strong>（タイトル文字込み）</li>
+          <li>商品の使用シーンを描いた <strong>"暮らしの一コマ"イメージ画像</strong>（リール表紙にも）</li>
+          <li>ストーリー用の <strong>告知カード・キャンペーン画像</strong></li>
+          <li>講座資料の挿絵、レッスン案内チラシのデザイン下書き</li>
+          <li>Creema・minne ショップの <strong>ヘッダー画像</strong>、季節の装飾素材</li>
+        </ul>
+
+        <div class="update-tip">
+          <strong>大事な使い分け：</strong>商品写真そのものは<u>リアル撮影が必須</u>。Images 2.0 は<strong>「世界観を伝える背景・装飾・告知素材」</strong>として使うのがベスト。"作品" は手撮り、"告知" はAI、と役割を分けましょう。
+        </div>
+
+        <div class="prompt-box" style="margin-top:24px;">
+          <div class="prompt-head">
+            <div class="prompt-label">Prompt Template — 新作告知バナー</div>
+            <button class="copy-btn" id="copyBtn4">COPY</button>
+          </div>
+          <div class="prompt-body" id="promptText4">Instagram投稿用（1080×1080）の新作告知バナーを作ってください。
+
+商品：くすみグリーンのスマホショルダーバッグ
+雰囲気：上品で温かみのある、ナチュラル系
+配色：くすみグリーン × クリーム × 細いゴールドライン
+構図：左に商品イメージ（小物・葉っぱを添えて）、右にタイトル文字
+
+入れる文字：
+・大きく「新作のお知らせ」（明朝体、ゴールド）
+・小さく「2026.05.20  release」（細いゴシック）
+
+光は朝の柔らかい自然光。
+余白を多めに、丁寧で静かな印象でお願いします。</div>
+        </div>
+
+        <div class="tool-fit" style="margin-top:24px;"><strong>向いている人：</strong>文章とビジュアルを<strong>同じツールでまとめて作りたい</strong>人 / Canvaを開く時間も惜しい人</div>
+      </div>
+    </section>
+
+    <!-- CLAUDE -->
+    <section id="claude">
+      <div class="section-head">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-kicker">Tool 02 — Strategy &amp; Automation</div>
+          <h2 class="section-title">Claude — 3つの顔を持つ "考える相棒"</h2>
+        </div>
+      </div>
+
+      <div class="update-intro">
+        Claudeは実は <strong>3つの形</strong> で使えます。<br>
+        ① <strong>Claude（チャット）</strong> = ブラウザで会話する基本形　/　② <strong>Claude Cowork</strong> = デスクトップで自律的に作業　/　③ <strong>Claude Code</strong> = ターミナルで一気に大量作業<br>
+        全部「Claude」だけど、<strong style="color:var(--gold);">"どこで動くか"</strong> が違います。あなたの作業に合わせて選びましょう。
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">① Claude（チャット）</div>
+            <div class="tool-tagline">静かに、深く、共に考える</div>
+          </div>
+          <span class="tool-tag">Chat</span>
+        </div>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.85;margin-bottom:20px;">claude.ai（ブラウザ）/ iPhone・Androidアプリで使う、いちばん身近なClaude。ChatGPTのように"会話"で使います。</p>
+        <ul class="tool-list">
+          <li>長文・複雑な文脈の理解が得意</li>
+          <li>ブランドコンセプト設計・戦略の<strong>壁打ち</strong></li>
+          <li>講座テキストや企画書など「まとまった資料」作成</li>
+          <li>指示の意図を深く汲んでくれる</li>
+          <li>Projects機能で<strong>「自分のブランド情報をまるごと記憶」</strong>させられる</li>
+        </ul>
+        <div class="tool-fit"><strong>向いている人：</strong>コンセプト・ブランディングを深めたい人 / ChatGPTより"丁寧な日本語"が好きな人</div>
+      </div>
+
+      <div class="tool-card" style="margin-top:24px;">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">② Claude Cowork <span class="update-badge new" style="vertical-align:6px;margin-left:8px;">2026.04 正式版</span></div>
+            <div class="tool-tagline">パソコンの中で、隣に座って働いてくれる</div>
+          </div>
+          <span class="tool-tag">Desktop Agent</span>
+        </div>
+        <p style="color:var(--text-dim);font-size:14.5px;line-height:1.85;margin-bottom:24px;">2026年1月にリサーチプレビュー、4月にmacOS/Windowsで正式版が公開された <strong style="color:var(--text);">デスクトップアプリ版のClaude</strong>。チャットとの最大の違いは、<strong style="color:var(--gold-soft);">「答える」のではなく「自分で動いて作業を終わらせる」</strong>こと。今この資料を作っているのも、まさにこのCoworkです。</p>
+
+        <div style="font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">— できること</div>
+        <ul class="tool-list" style="margin-bottom:24px;">
+          <li><strong>パソコン内のファイルを直接読み書き</strong>（Excel、Word、画像、PDF…全部OK）</li>
+          <li><strong>サブエージェント機能</strong>：複雑な作業を自動で分割して並行処理</li>
+          <li><strong>スケジュール実行</strong>：「毎週月曜朝9時に売上集計」など定時自動化</li>
+          <li><strong>Projects</strong>：案件ごとに作業場所と記憶を分けて整理</li>
+          <li><strong>Dispatch機能</strong>：スマホから家・職場のCoworkを遠隔操作（2026年追加）</li>
+          <li><strong>ターミナル不要</strong> — クリックと自然言語だけで使える</li>
+        </ul>
+
+        <div style="font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">— ハンドメイド作家での活用例</div>
+        <ul class="tool-list" style="margin-bottom:24px;">
+          <li>注文管理表（Excel）を読み込ませて<strong>月次レポート＆配送ラベル</strong>を一気に作成</li>
+          <li>過去の商品写真フォルダを <strong>自動で整理・リネーム</strong>（「2026春_新作_001…」のように）</li>
+          <li>ブランドガイドを覚えさせて、<strong>毎週の投稿用バナーを定時で下書き</strong></li>
+          <li>講座資料・お客様アンケート・販売データから <strong>気づきレポートを自動生成</strong></li>
+        </ul>
+
+        <div class="update-tip"><strong>チャットとの違い：</strong>チャット版は「答える」、Cowork版は「<u>動く</u>」。<br>"考える"はチャット、"手を動かす"はCowork、と覚えるとスッキリします。</div>
+      </div>
+
+      <div class="tool-card" style="margin-top:24px;">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">③ Claude Code</div>
+            <div class="tool-tagline">ターミナルで動く、万能AI秘書</div>
+          </div>
+          <span class="tool-tag">Power User</span>
+        </div>
+        <p style="color:var(--text-dim);font-size:14.5px;line-height:1.85;margin-bottom:24px;">もともとはエンジニア向けに作られたコマンドライン版。ですが2026年現在は「ターミナルで動く<strong style="color:var(--text);">万能AI秘書</strong>」として、<strong style="color:var(--gold-soft);">非エンジニアの定型作業の自動化にも使われています</strong>。Coworkの裏側で動いているのも、実はClaude Codeの技術。</p>
+
+        <div style="font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">— 強みと特徴</div>
+        <ul class="tool-list" style="margin-bottom:24px;">
+          <li>ファイル操作・データ集計・レポート作成を<strong>すべて自然言語で指示</strong></li>
+          <li>700個以上のファイルを<strong>1分で分類・リネーム</strong>など、大量処理が得意</li>
+          <li>営業資料（PowerPoint・Word）の自動生成</li>
+          <li>過去の議事録・メモを読み込ませて<strong>構成案を自動作成</strong></li>
+          <li>1指示で<strong>複数のステップを自分で考えて実行</strong>するエージェント型</li>
+        </ul>
+
+        <div class="update-tip"><strong>正直なところ：</strong>非エンジニアが最初に触るなら<strong>Cowork</strong>が断然おすすめ。Claude Codeは「ターミナルが怖くない人」「同じ作業を毎日繰り返している人」がハマると革命的、というツールです。</div>
+      </div>
+
+      <div class="card" style="margin-top:32px;padding:0;overflow:hidden;">
+        <div style="padding:24px 28px;border-bottom:1px solid var(--border-soft);">
+          <div style="font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">— 使い分け早見表</div>
+          <div class="card-title" style="margin-bottom:0;font-size:17px;">どの Claude を使う？</div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>やりたいこと</th><th>おすすめ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>商品コンセプトを壁打ちしたい</td><td class="tool-cell">① Claude（チャット）</td></tr>
+            <tr><td>ブログ記事や講座テキストを書く</td><td class="tool-cell">① Claude（チャット）</td></tr>
+            <tr><td>注文Excelから請求書を一括作成</td><td class="tool-cell">② Claude Cowork</td></tr>
+            <tr><td>毎週のレポートを自動で出したい</td><td class="tool-cell">② Claude Cowork</td></tr>
+            <tr><td>大量の写真ファイルを整理したい</td><td class="tool-cell">② Cowork or ③ Code</td></tr>
+            <tr><td>毎日同じ集計作業を完全自動化したい</td><td class="tool-cell">③ Claude Code</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CANVA -->
+    <section id="canva">
+      <div class="section-head">
+        <div class="section-num">05</div>
+        <div>
+          <div class="section-kicker">Tool 03 — Design</div>
+          <h2 class="section-title">Canva AI — デザインの革命</h2>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Canva AI</div>
+            <div class="tool-tagline">デザインの民主化、ここに極まれり</div>
+          </div>
+          <span class="tool-tag">Design</span>
+        </div>
+        <ul class="tool-list">
+          <li>文章を入力するだけでデザイン生成</li>
+          <li>画像の背景を一瞬で削除</li>
+          <li>写真の不要な部分を消去（Magic Eraser）</li>
+          <li>商品写真のサイズを自動拡張（Magic Expand）</li>
+          <li>SNS投稿・ショップバナーをテンプレで量産</li>
+        </ul>
+        <div class="tool-fit"><strong>向いている人：</strong>デザインに自信がない / 素材写真を活かしたい人</div>
+      </div>
+    </section>
+
+    <!-- IMAGE -->
+    <section id="image">
+      <div class="section-head">
+        <div class="section-num">06</div>
+        <div>
+          <div class="section-kicker">Tool 04 — Imagery</div>
+          <h2 class="section-title">Midjourney / Adobe Firefly — 画像生成AI</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="tool-card">
+          <div class="tool-head">
+            <div>
+              <div class="tool-name">Midjourney</div>
+              <div class="tool-tagline">世界観を、絵にする</div>
+            </div>
+            <span class="tool-tag">Image</span>
+          </div>
+          <ul class="tool-list">
+            <li>ブランドイメージに合う世界観画像を生成</li>
+            <li>商品の雰囲気に合う背景素材を作成</li>
+            <li>SNS用のヘッダー・アイキャッチ画像</li>
+          </ul>
+        </div>
+        <div class="tool-card">
+          <div class="tool-head">
+            <div>
+              <div class="tool-name">Adobe Firefly</div>
+              <div class="tool-tagline">商用利用の安心感</div>
+            </div>
+            <span class="tool-tag">Image</span>
+          </div>
+          <ul class="tool-list">
+            <li>商用利用OKのライセンスで素材生成</li>
+            <li>Photoshop連携で編集もスムーズ</li>
+            <li>日本語プロンプトにも対応</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reason" style="margin-top:32px;border-left-color:var(--danger);">
+        <div class="reason-num" style="color:var(--danger);">CAUTION</div>
+        <div class="reason-text">商品写真そのものには使わない（リアリティが大事）。<br>世界観づくり・飾り素材として活用するのがベスト。</div>
+      </div>
+      <div class="tool-fit" style="margin-top:24px;"><strong>向いている人：</strong>世界観・ブランディングにこだわりたい人</div>
+    </section>
+
+    <!-- PERPLEXITY -->
+    <section id="perplexity">
+      <div class="section-head">
+        <div class="section-num">07</div>
+        <div>
+          <div class="section-kicker">Tool 05 — Research</div>
+          <h2 class="section-title">Perplexity — リサーチの最強ツール</h2>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Perplexity</div>
+            <div class="tool-tagline">引用付きで、信頼できる答えを</div>
+          </div>
+          <span class="tool-tag">Research</span>
+        </div>
+        <ul class="tool-list">
+          <li>トレンドリサーチ（今売れているものを即調査）</li>
+          <li>競合ショップの傾向分析</li>
+          <li>ターゲット顧客のリサーチ</li>
+          <li>最新情報を引用付きで回答（信頼性が高い）</li>
+        </ul>
+        <div class="tool-fit">
+          <strong>ChatGPTとの違い：</strong>リアルタイムのWeb情報を検索しながら答えてくれる<br>
+          <strong style="margin-top:8px;display:inline-block;">向いている人：</strong>新作を作る前のリサーチに時間をかけたくない人
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video">
+      <div class="section-head">
+        <div class="section-num">08</div>
+        <div>
+          <div class="section-kicker">Tool 06 — Video</div>
+          <h2 class="section-title">Vrew / CapCut AI — 動画編集を自動化</h2>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Vrew / CapCut AI</div>
+            <div class="tool-tagline">リール、もう怖くない</div>
+          </div>
+          <span class="tool-tag">Video</span>
+        </div>
+        <ul class="tool-list">
+          <li>音声を自動でテキスト化 → 字幕を自動生成</li>
+          <li>無音部分を自動カット</li>
+          <li>BGM・エフェクトをAIが提案</li>
+          <li>リール・TikTok向け縦型動画を効率化</li>
+        </ul>
+        <div class="tool-fit"><strong>向いている人：</strong>Instagramリールを投稿したいけど編集が大変な人</div>
+      </div>
+    </section>
+
+    <!-- NOTION -->
+    <section id="notion">
+      <div class="section-head">
+        <div class="section-num">09</div>
+        <div>
+          <div class="section-kicker">Tool 07 — Workflow</div>
+          <h2 class="section-title">Notion AI — 頭の中を整理する</h2>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-head">
+          <div>
+            <div class="tool-name">Notion AI</div>
+            <div class="tool-tagline">散らかった思考に、棚をつくる</div>
+          </div>
+          <span class="tool-tag">Workflow</span>
+        </div>
+        <ul class="tool-list">
+          <li>アイデアのメモをまとめて整理</li>
+          <li>会議・打ち合わせのメモを要約</li>
+          <li>タスク管理・スケジュールと連携</li>
+          <li>文章の校正・言い換え提案</li>
+        </ul>
+        <div class="tool-fit"><strong>向いている人：</strong>情報・タスクが散らかりがちな人</div>
+      </div>
+    </section>
+
+    <!-- CHEATSHEET -->
+    <section id="cheatsheet">
+      <div class="section-head">
+        <div class="section-num">10</div>
+        <div>
+          <div class="section-kicker">Quick Reference</div>
+          <h2 class="section-title">用途別 AI早見表</h2>
+        </div>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-cat="all">すべて</button>
+        <button class="filter-btn" data-cat="writing">文章</button>
+        <button class="filter-btn" data-cat="design">デザイン</button>
+        <button class="filter-btn" data-cat="image">画像</button>
+        <button class="filter-btn" data-cat="research">調査</button>
+        <button class="filter-btn" data-cat="video">動画</button>
+        <button class="filter-btn" data-cat="strategy">戦略</button>
+        <button class="filter-btn" data-cat="workflow">業務</button>
+      </div>
+      <div class="table-wrap">
+        <table id="cheatTable">
+          <thead>
+            <tr><th>やりたいこと</th><th>おすすめAI</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="writing"><td>商品説明文を書く</td><td class="tool-cell">ChatGPT / Claude</td></tr>
+            <tr data-cat="writing"><td>ハッシュタグを考える</td><td class="tool-cell">ChatGPT</td></tr>
+            <tr data-cat="design"><td>商品写真の背景を消す</td><td class="tool-cell">Canva AI</td></tr>
+            <tr data-cat="image"><td>SNSの世界観画像を作る</td><td class="tool-cell">Midjourney / Firefly</td></tr>
+            <tr data-cat="research"><td>トレンドを調べる</td><td class="tool-cell">Perplexity</td></tr>
+            <tr data-cat="video"><td>リール編集を楽にする</td><td class="tool-cell">Vrew / CapCut AI</td></tr>
+            <tr data-cat="strategy"><td>ブランド戦略を考える</td><td class="tool-cell">Claude</td></tr>
+            <tr data-cat="workflow"><td>業務を整理する</td><td class="tool-cell">Notion AI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules">
+      <div class="section-head">
+        <div class="section-num">11</div>
+        <div>
+          <div class="section-kicker">Golden Rules</div>
+          <h2 class="section-title">AIを使うときの黄金ルール</h2>
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(135deg, var(--bg-card) 0%, rgba(201,169,106,0.08) 100%); border:1px solid var(--gold-deep); border-radius:8px; padding:40px 40px 36px; margin-bottom:32px; position:relative;">
+        <div style="position:absolute; top:-12px; left:32px; background:var(--gold); color:var(--bg); font-family:'Cormorant Garamond', serif; font-size:13px; letter-spacing:4px; font-weight:600; padding:5px 16px; border-radius:3px;">★ MASTER RULE</div>
+        <div style="font-family:'Noto Serif JP', serif; font-size:24px; font-weight:600; color:var(--gold); margin-top:8px; margin-bottom:18px; line-height:1.5;">
+          プロンプトは、自分で書かずに <span style="color:var(--text);">AIに考えてもらう</span>
+        </div>
+        <p style="font-size:15.5px; line-height:2; color:var(--text-dim); margin-bottom:18px;">
+          いちばんのコツは、<strong style="color:var(--text);">最初から完璧なプロンプトを自分で書こうとしないこと</strong>。<br>
+          まず<strong style="color:var(--text);">普段の言葉</strong>で「こういうものが作りたい」とAIに伝える。<br>
+          そして<strong style="color:var(--gold-soft);">「これを ChatGPT（や Midjourney / Canva）に送って画像を作ってもらいたいから、最適なプロンプトを日本語で考えて」</strong>とお願いする。<br>
+          AIが書いたプロンプトをコピーして、画像生成や別のAIにそのまま渡す ── 自分で考えるよりずっと良い結果が出ます。
+        </p>
+        <div style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:18px; color:var(--gold-soft); padding-top:18px; border-top:1px solid var(--border-soft);">
+          — プロンプトを書くのも、AIの仕事。
+        </div>
+        <div style="margin-top:24px; padding:18px 22px; background:rgba(0,0,0,0.25); border-radius:6px; font-size:13.5px; line-height:1.85; color:var(--text-dim);">
+          <strong style="color:var(--gold);">流れのイメージ：</strong><br>
+          <span style="color:var(--text-mute);">あなた：</span>「くすみグリーンのスマホショルダーバッグの新作告知バナーを作りたい。やさしい雰囲気で。」<br>
+          <span style="color:var(--text-mute);">あなた：</span>「これを ChatGPT に送って画像を作ってもらうから、いい感じのプロンプトを考えて。」<br>
+          <span style="color:var(--gold);">AI：</span>『〜詳細なプロンプトをご提案します〜』 → コピーして画像生成へ
+        </div>
+      </div>
+
+      <div class="rules">
+        <div class="rule">
+          <div class="rule-num">I</div>
+          <div class="rule-body">
+            <div class="rule-title">指示（プロンプト）が命</div>
+            <div class="rule-desc">曖昧な指示は、曖昧な答えしか返ってこない。具体的に、丁寧に、文脈と一緒に伝える。</div>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">II</div>
+          <div class="rule-body">
+            <div class="rule-title">ブランドの言葉と世界観を必ず入れる</div>
+            <div class="rule-desc">あなたらしさは、プロンプトの中にしか宿らない。口調・キーワード・お客様像を毎回添える。</div>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">III</div>
+          <div class="rule-body">
+            <div class="rule-title">出てきた答えをそのまま使わない</div>
+            <div class="rule-desc">AIの出力は完成品ではなく「素材」。あなたの感性で磨き、編集してこそ作品になる。</div>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">IV</div>
+          <div class="rule-body">
+            <div class="rule-title">まず1つ使い込む、全部に手をつけない</div>
+            <div class="rule-desc">器用貧乏は最大の罠。今日から1つだけ。深く使い込むことが、唯一の近道。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPT -->
+    <section id="prompt">
+      <div class="section-head">
+        <div class="section-num">12</div>
+        <div>
+          <div class="section-kicker">Hands-on</div>
+          <h2 class="section-title">実践 — ChatGPTで商品説明文を作ってみよう</h2>
+        </div>
+      </div>
+      <p style="color:var(--text-dim);font-size:15px;margin-bottom:24px;max-width:720px;">下のプロンプトをコピーして、ChatGPTにそのまま貼り付けてみましょう。素材・色・ターゲットを書き換えるだけで、あなたの商品にも応用できます。<br><strong style="color:var(--gold-soft);">最初の「★ プロンプトを作ってもらうプロンプト」</strong>は、ぜんぶの土台になる魔法のテンプレ。困ったらまずこれです。</p>
+
+      <div class="prompt-box" style="margin-bottom:28px; border:1px solid var(--gold-deep); box-shadow:0 0 0 3px rgba(201,169,106,0.08);">
+        <div class="prompt-head" style="background:linear-gradient(90deg, rgba(201,169,106,0.15) 0%, var(--bg-soft) 100%);">
+          <div class="prompt-label" style="color:var(--gold);">★ まずはこれ — "プロンプトを作ってもらう" プロンプト</div>
+          <button class="copy-btn" id="copyBtn5">COPY</button>
+        </div>
+        <div class="prompt-body" id="promptText5">私は今、◯◯◯を作りたいです。
+（例：くすみグリーンのスマホショルダーバッグの新作告知バナー）
+
+このイメージを実際に画像生成AIに作ってもらいたいので、
+ChatGPT（Images 2.0）にそのまま貼り付けて使える、
+最適な画像生成プロンプトを日本語で考えてください。
+
+入れたい要素：
+・◯◯◯
+・◯◯◯
+・◯◯◯
+
+雰囲気：（やさしい / モダン / 上品 / ナチュラル など）
+用途：（Instagram投稿 / リール表紙 / Creemaヘッダー など）
+サイズ：（1080×1080 / 1080×1920 など）
+
+プロンプトはコピーしやすいように、
+コードブロックで出力してください。</div>
+      </div>
+
+      <p style="color:var(--text-mute); font-size:13px; margin-bottom:24px; padding-left:16px; border-left:2px solid var(--border); line-height:1.8;">
+        ↓ ここから先は <strong style="color:var(--text-dim);">具体的な作業ごとのテンプレート</strong>。<br>
+        うまくいかないときは、上の「★ プロンプトを作ってもらうプロンプト」に戻って、AIに作り直してもらうのが近道です。
+      </p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <div class="prompt-label">Prompt Template — 商品説明文</div>
+          <button class="copy-btn" id="copyBtn1">COPY</button>
+        </div>
+        <div class="prompt-body" id="promptText1">以下の商品の説明文をCreema向けに書いてください。
+
+商品：スマホショルダーバッグ
+素材：レザー風フェイクレザー
+カラー：くすみグリーン × ゴールド金具
+ターゲット：30代女性、カジュアルおしゃれが好き
+文字数：200〜300字
+
+ブランドの口調はやさしく、ていねいに。
+お客様が「私のために作られた」と感じる文章でお願いします。</div>
+      </div>
+
+      <div class="prompt-box" style="margin-top:24px;">
+        <div class="prompt-head">
+          <div class="prompt-label">Prompt Template — ハッシュタグ生成</div>
+          <button class="copy-btn" id="copyBtn2">COPY</button>
+        </div>
+        <div class="prompt-body" id="promptText2">以下の商品にぴったりのInstagramハッシュタグを30個提案してください。
+
+商品：くすみグリーンのスマホショルダーバッグ
+ターゲット：30代女性、カジュアルおしゃれ好き
+ブランド世界観：上品で温かみのある、日常に寄り添うアイテム
+
+・大きいタグ（10万件以上）：10個
+・中くらいのタグ（1万〜10万件）：10個
+・小さいタグ（1万件以下）：10個
+このバランスでお願いします。</div>
+      </div>
+
+      <div class="prompt-box" style="margin-top:24px;">
+        <div class="prompt-head">
+          <div class="prompt-label">Prompt Template — お礼DM</div>
+          <button class="copy-btn" id="copyBtn3">COPY</button>
+        </div>
+        <div class="prompt-body" id="promptText3">お客様への購入お礼DMの文章を作ってください。
+
+商品：（商品名を入れる）
+お客様の特徴：（リピーター / 初めて など）
+ブランドの口調：やさしく、親しみやすく
+
+・冒頭の挨拶
+・購入のお礼
+・商品の取り扱いポイント（短く）
+・次回お会いするきっかけ（さりげなく）
+
+この流れで、150〜200字でお願いします。</div>
+      </div>
+    </section>
+
+    <!-- FAILS -->
+    <section id="fails">
+      <div class="section-head">
+        <div class="section-num">13</div>
+        <div>
+          <div class="section-kicker">Troubleshooting</div>
+          <h2 class="section-title">よくある失敗と対処法</h2>
+        </div>
+      </div>
+      <div class="card">
+        <div class="fail-head">
+          <div>失敗</div>
+          <div>原因</div>
+          <div>対処法</div>
+        </div>
+        <div class="fail-row">
+          <div class="fail-prob">説明文がよそよそしい</div>
+          <div class="fail-cause">ブランドの言葉を入れていない</div>
+          <div class="fail-sol">自分のショップの口調・キーワードを毎回プロンプトに追加</div>
+        </div>
+        <div class="fail-row">
+          <div class="fail-prob">生成画像が使えない</div>
+          <div class="fail-cause">指示が抽象的すぎる</div>
+          <div class="fail-sol">色・雰囲気・用途を具体的に書き、参考イメージを添える</div>
+        </div>
+        <div class="fail-row">
+          <div class="fail-prob">字幕がズレる</div>
+          <div class="fail-cause">音声が不明瞭</div>
+          <div class="fail-sol">静かな環境で録音し直し、マイクとの距離を一定に</div>
+        </div>
+        <div class="fail-row">
+          <div class="fail-prob">情報が古い</div>
+          <div class="fail-cause">ChatGPTの知識に時点的な限界</div>
+          <div class="fail-sol">リサーチは Perplexity と併用、最新情報は必ずWebで確認</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATES 2026 -->
+    <section id="updates">
+      <div class="section-head">
+        <div class="section-num">14</div>
+        <div>
+          <div class="section-kicker">What's New — May 2026</div>
+          <h2 class="section-title">最新アップデート — 2026年版</h2>
+        </div>
+      </div>
+      <div class="update-intro">
+        この一年でAIは、<strong>「答えてくれる存在」から「自分で動いてくれる存在」</strong>へと大きく進化しました。<br>ハンドメイド作家の現場で、特に押さえておきたい変化をツール別にまとめます。
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge new">NEW</span>ChatGPT — GPT-5.4 / Images 2.0</div>
+          <div class="update-date">2026.03 — 04</div>
+        </div>
+        <ul class="update-list">
+          <li><strong>GPT-5.4 / GPT-5.4 Thinking</strong>が登場。商品コンセプトや戦略など、<em>深く考える系</em>の作業がより精度高く</li>
+          <li><strong>Images 2.0</strong>が搭載され、ChatGPT内で直接、商品の世界観画像が作れるように</li>
+          <li>Notion・Box・Dropbox・Linear など外部アプリと<strong>双方向連携</strong>（読み書き対応）</li>
+          <li>長期記憶が強化され、ブランドの言葉づかい・お客様像を<strong>覚えたまま会話を続けられる</strong></li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>毎回プロンプトに自己紹介を貼らなくても、ChatGPTが「あなたのブランド」を覚えていてくれます。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge">UPDATE</span>Claude — Cowork / Skills / Excel・PowerPoint連携</div>
+          <div class="update-date">2026.01 — 05</div>
+        </div>
+        <ul class="update-list">
+          <li><strong>Claude Cowork</strong>（デスクトップアプリ）が登場。パソコンの中でClaudeが<em>自律的に作業</em>してくれる</li>
+          <li><strong>Claude in Excel / PowerPoint</strong>で、売上集計・原価計算・講座資料を自然言語で指示</li>
+          <li><strong>Claude in Chrome</strong>がリサーチ・フォーム入力・スクショ取得まで代行</li>
+          <li><strong>Skills</strong>機能で、自分専用の作業手順（例：「Creema用商品説明テンプレ」）を覚えさせられる</li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>「指示する」から「任せる」へ。ChatGPTより一歩進んだ"片腕"として使えます。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge new">BIG NEWS</span>Canva AI 2.0 — 史上最大のアップデート</div>
+          <div class="update-date">2026.04</div>
+        </div>
+        <ul class="update-list">
+          <li><strong>会話型デザイン</strong>：「もう少し優しい雰囲気で」と話しかけるだけで何度でも修正</li>
+          <li><strong>Brand Intelligence</strong>：あなたのブランド色・フォント・スタイルを<em>最初から自動適用</em></li>
+          <li><strong>Image to Video</strong>：商品写真に自然な動きを加えてリール用動画に変換（撮影不要）</li>
+          <li><strong>Memory Library</strong>：使うほどあなたの好みを学び、デザインが"あなたらしく"なる</li>
+          <li><strong>Connectors</strong>：Notion・Slack・Gmail・Google Drive と直接つながる</li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>「Canvaを覚える」のではなく「Canvaがあなたを覚える」時代に。SNS投稿の量産が劇的に楽になります。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge">UPDATE</span>Midjourney — V8.1 / V7</div>
+          <div class="update-date">2026.04</div>
+        </div>
+        <ul class="update-list">
+          <li><strong>V8.1</strong>がリリース。生成速度が<em>従来比4〜5倍</em>に。HD（2K）解像度がネイティブで出力可能</li>
+          <li><strong>Draft Mode</strong>（V7）で、半額・10倍速で大量に下書き生成 → 当たりを見つけてから本制作へ</li>
+          <li><strong>Omni Reference</strong>で、ブランドの世界観や色味を<strong>シリーズ全体で揃えられる</strong></li>
+          <li>プロンプトの精度が向上し、手・指・小物などの破綻が激減</li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>「とりあえず大量に試す」が安く速く可能に。世界観の統一感も格段にUP。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge new">NEW</span>Adobe Firefly 5 — 商用利用OKのまま大進化</div>
+          <div class="update-date">2026.03</div>
+        </div>
+        <ul class="update-list">
+          <li><strong>Image Model 5</strong>で解像度がネイティブ4MP（2240×1792px）に。印刷物にも対応できるレベル</li>
+          <li><strong>レイヤード編集 / Prompt to Edit</strong>：生成後に部分的な修正を会話で指示可能</li>
+          <li>音楽・ナレーション生成にも対応。動画制作が1ツールで完結</li>
+          <li>商用利用は引き続きOK（学習データは Adobe Stock とパブリックドメインのみ）</li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>著作権の心配なく商用利用できる安心感はそのまま、品質はMidjourney級に。販売向け素材ならFireflyが第一候補です。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge">UPDATE</span>Perplexity — Comet ブラウザ</div>
+          <div class="update-date">2026.03 — 04</div>
+        </div>
+        <ul class="update-list">
+          <li>AIブラウザ <strong>Comet</strong> が iPhone / Android / iPad に対応。スマホでもサクッとリサーチ</li>
+          <li>ページを開いたまま<strong>「これを要約して」</strong>「比較して」と話しかけるだけ</li>
+          <li>音声操作対応 — 作業しながら声でリサーチを依頼できる</li>
+          <li>自律タスク機能：競合ショップの巡回・素材サイトの比較なども任せられる</li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>制作の合間にスマホでトレンドリサーチが完結。"調べる時間"が圧倒的に短縮。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge new">NEW</span>Notion AI — Custom Agents（カスタムエージェント）</div>
+          <div class="update-date">2026.02 — 05</div>
+        </div>
+        <ul class="update-list">
+          <li><strong>Custom Agents</strong> 機能：自分専用のAIスタッフを設定して<em>24時間自動稼働</em></li>
+          <li>Slack・Gmail・Googleカレンダーと連携 → 問い合わせ要約・予定整理を任せられる</li>
+          <li>4月のアップデートで<strong>運用コストが35〜50%安く</strong>に</li>
+          <li>例：「毎朝、新しい注文をまとめて教えてくれるエージェント」が作れる</li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>"自分の代わりに動く小さな分身"を持てる時代。事務作業の自動化が現実的なコストに。</div>
+      </div>
+
+      <div class="update-card">
+        <div class="update-head">
+          <div class="update-name"><span class="update-badge">UPDATE</span>Vrew / CapCut — 動画編集の新機能</div>
+          <div class="update-date">2026</div>
+        </div>
+        <ul class="update-list">
+          <li>Vrew：<strong>スクリプトビュー</strong>が進化、動画全体を「原稿」のように見て構成を入れ替え可能</li>
+          <li>Vrew：<strong>インテリジェント・アシスト</strong>で視聴維持率が上がる編集をAIが提案</li>
+          <li>CapCut：PC版が大幅進化、Vrewの自動字幕・有料ソフトのAI機能をまとめてカバー</li>
+          <li>使い分け：<strong>字幕・カット重視ならVrew、エフェクト・装飾重視ならCapCut</strong></li>
+        </ul>
+        <div class="update-tip"><strong>作家への影響：</strong>リール作成のハードルが「30分→5分」レベルに。投稿頻度を維持できるかがカギに。</div>
+      </div>
+
+      <div class="reason" style="margin-top:40px;border-left-color:var(--gold);">
+        <div class="reason-num">2026 KEY TREND</div>
+        <div class="reason-text">この1年のキーワードは<strong style="color:var(--gold);">「エージェント化」</strong>。AIは"答える"だけでなく、"自分で動く"段階に入りました。<br>使う側に求められるのは、<strong style="color:var(--gold);">「何を任せ、何を自分でやるか」を見極める力</strong>です。</div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="summary">
+      <div class="section-head">
+        <div class="section-num">15</div>
+        <div>
+          <div class="section-kicker">Summary</div>
+          <h2 class="section-title">まとめ — AIはあなたのスタッフ</h2>
+        </div>
+      </div>
+      <ol class="summary-list">
+        <li>AIは「魔法」ではなく、<strong>「優秀なアシスタント」</strong>。指示する側のあなたが主役。</li>
+        <li><strong>プロンプト力</strong> ＝ これからの作家にとっての新しいスキル。書く・伝える・引き出す。</li>
+        <li>作業時間を減らして、<strong>ものづくりと戦略</strong>に集中する。それがAIを使う本当の理由。</li>
+        <li>まず今日、<strong>1つだけ</strong>使ってみる。完璧を目指さない。続けることが力になる。</li>
+      </ol>
+    </section>
+
+    <!-- FINAL -->
+    <div class="final">
+      <div class="ornament"><span>FINIS</span></div>
+      <div class="final-quote">「AIを使いこなす作家が、<br><span class="gold">次の時代を生き残る</span>。」</div>
+      <div class="final-sub">— A Handbook for Creators —</div>
+      <div class="ornament" style="margin-top:60px;"><span>Thank You</span></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', () => sidebar.classList.remove('open'));
+  });
+
+  // Accordion: wrap each section's body and make headers clickable
+  document.querySelectorAll('main section').forEach(section => {
+    const head = section.querySelector('.section-head');
+    if (!head) return;
+    const bodyWrap = document.createElement('div');
+    bodyWrap.className = 'section-body';
+    const inner = document.createElement('div');
+    inner.className = 'body-inner';
+    bodyWrap.appendChild(inner);
+    let next = head.nextSibling;
+    while (next) {
+      const after = next.nextSibling;
+      inner.appendChild(next);
+      next = after;
+    }
+    section.appendChild(bodyWrap);
+    section.classList.add('collapsed');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'false');
+    const toggle = () => {
+      section.classList.toggle('collapsed');
+      head.setAttribute('aria-expanded', !section.classList.contains('collapsed'));
+    };
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  // Expand/collapse all
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    document.querySelectorAll('main section.collapsed').forEach(s => {
+      s.classList.remove('collapsed');
+      const h = s.querySelector('.section-head');
+      if (h) h.setAttribute('aria-expanded', 'true');
+    });
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    document.querySelectorAll('main section').forEach(s => {
+      if (!s.querySelector('.section-head')) return;
+      s.classList.add('collapsed');
+      const h = s.querySelector('.section-head');
+      if (h) h.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Auto-expand a section when navigated via sidebar link
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target && target.classList.contains('collapsed')) {
+        target.classList.remove('collapsed');
+        const h = target.querySelector('.section-head');
+        if (h) h.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section, .hero');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Copy prompt buttons
+  function setupCopy(btnId, textId) {
+    const btn = document.getElementById(btnId);
+    const text = document.getElementById(textId);
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text.innerText);
+        btn.textContent = 'COPIED ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'COPY';
+          btn.classList.remove('copied');
+        }, 1800);
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNode(text);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        btn.textContent = 'COPIED ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'COPY';
+          btn.classList.remove('copied');
+        }, 1800);
+      }
+    });
+  }
+  setupCopy('copyBtn1', 'promptText1');
+  setupCopy('copyBtn2', 'promptText2');
+  setupCopy('copyBtn3', 'promptText3');
+  setupCopy('copyBtn4', 'promptText4');
+  setupCopy('copyBtn5', 'promptText5');
+
+  // ===== Search =====
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const searchMeta = document.getElementById('searchMeta');
+
+  // Snapshot original HTML of each searchable region (head + body) so highlights can be reset
+  const searchTargets = [];
+  document.querySelectorAll('main section').forEach(section => {
+    const head = section.querySelector('.section-head');
+    const body = section.querySelector('.section-body');
+    if (!head) return;
+    searchTargets.push({
+      section,
+      head,
+      body,
+      headOriginal: head.innerHTML,
+      bodyOriginal: body ? body.innerHTML : '',
+      navLink: document.querySelector('nav a[href="#' + section.id + '"]')
+    });
+  });
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function highlightInElement(el, regex) {
+    let count = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentNode;
+        if (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'MARK')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      if (!regex.test(text)) return;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'hl';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+        count++;
+        if (m.index === regex.lastIndex) regex.lastIndex++;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    return count;
+  }
+
+  function resetSearch() {
+    searchTargets.forEach(t => {
+      t.head.innerHTML = t.headOriginal;
+      if (t.body) t.body.innerHTML = t.bodyOriginal;
+      t.section.classList.remove('no-match');
+      if (t.navLink) t.navLink.classList.remove('no-match');
+    });
+    searchMeta.textContent = '';
+  }
+
+  function runSearch(q) {
+    if (!q) { resetSearch(); return; }
+    const regex = new RegExp(escapeRegExp(q), 'gi');
+    let totalMatches = 0;
+    let matchedSections = 0;
+    searchTargets.forEach(t => {
+      // Reset to original first
+      t.head.innerHTML = t.headOriginal;
+      if (t.body) t.body.innerHTML = t.bodyOriginal;
+      regex.lastIndex = 0;
+      let count = highlightInElement(t.head, regex);
+      regex.lastIndex = 0;
+      if (t.body) count += highlightInElement(t.body, regex);
+      if (count > 0) {
+        t.section.classList.remove('no-match', 'collapsed');
+        const h = t.section.querySelector('.section-head');
+        if (h) h.setAttribute('aria-expanded', 'true');
+        if (t.navLink) t.navLink.classList.remove('no-match');
+        totalMatches += count;
+        matchedSections++;
+      } else {
+        t.section.classList.add('no-match');
+        if (t.navLink) t.navLink.classList.add('no-match');
+      }
+    });
+    if (matchedSections === 0) {
+      searchMeta.innerHTML = '<span style="color:var(--danger);">該当なし</span>';
+    } else {
+      searchMeta.innerHTML = '<span class="count">' + matchedSections + '章 / ' + totalMatches + '件</span> ヒット';
+    }
+  }
+
+  let searchTimer;
+  searchInput.addEventListener('input', (e) => {
+    const q = e.target.value.trim();
+    searchClear.classList.toggle('visible', q.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => runSearch(q), 120);
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.remove('visible');
+    resetSearch();
+    searchInput.focus();
+  });
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      resetSearch();
+    }
+  });
+
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const tableRows = document.querySelectorAll('#cheatTable tbody tr');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      tableRows.forEach(row => {
+        row.style.display = (cat === 'all' || row.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
